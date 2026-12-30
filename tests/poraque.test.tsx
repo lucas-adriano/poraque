@@ -11,7 +11,7 @@ const BAND = {
   },
 } as const
 
-test('solta faíscas só quando o Bash falha, e depois para', async ($, on) => {
+for (const tool of ['Bash', 'PowerShell'] as const) test(`solta faíscas só quando ${tool} falha, e depois para`, async ($, on) => {
   const clock = mock.clock(on)
   let fails = false
   on('tool.call', () =>
@@ -21,11 +21,11 @@ test('solta faíscas só quando o Bash falha, e depois para', async ($, on) => {
   const bzzt = () => ui.find({ type: 'Text', text: /BZZZT/ })
   expect(await ui.find({ type: 'Text', text: /[▀▄]/ })).toBeDefined()
 
-  await $.tool.call({ tool: 'Bash', command: 'true' })
+  await $.tool.call({ tool, command: 'true' })
   expect(await bzzt()).toBe(undefined)
 
   fails = true
-  await $.tool.call({ tool: 'Bash', command: 'false' })
+  await $.tool.call({ tool, command: 'false' })
   expect(await bzzt()).toBeDefined()
 
   await clock.advance(5000)

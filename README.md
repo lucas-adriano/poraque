@@ -1,6 +1,6 @@
 # Poraquê ⚡
 
-Um poraquê (peixe-elétrico) em pixel art que nada acima do prompt do Claude Code e solta faíscas quando um comando Bash executado pelo Claude falha.
+Um poraquê (peixe-elétrico) em pixel art que nada acima do prompt do Claude Code e solta faíscas quando um comando de terminal (Bash ou PowerShell) executado pelo Claude falha.
 
 ## Instalação
 
@@ -27,7 +27,7 @@ No aplicativo para desktop: clique no + ao lado da caixa de texto, depois em Plu
 - O desenho ocupa 5 linhas e só aparece se houver pelo menos 46 colunas livres.
 - As cores ficam melhores em terminais com suporte a cores de 24 bits.
 
-O mod não acessa a rede nem lê seus arquivos: ele só verifica se o comando Bash falhou.
+O mod não acessa a rede nem lê seus arquivos: ele só verifica se o comando de terminal falhou.
 
 ## Desenvolvimento
 

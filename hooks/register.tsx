@@ -41,8 +41,24 @@ const dash = async ($: EngineInterface) => {
   boost = mine
 }
 
+let timer: { cancel: () => void } | undefined
+
+const hasFailed = (ran: { deny?: string; isError?: boolean }) =>
+  ran.deny === undefined && ran.isError === true
+
+const shock = async ($: EngineInterface) => {
+  timer?.cancel()
+  let left = FRAMES
+  await update($, charge, () => left)
+  const mine = $.clock.every(FRAME_MS, async () => {
+    left -= 1
+    if (left <= 0) mine.cancel()
+    await update($, charge, () => Math.max(0, left))
+  })
+  timer = mine
+}
+
 export const register: Register = on => {
-  let timer: { cancel: () => void } | undefined
   let swim: { cancel: () => void } | undefined
 
   on('session.start', async ($, e, next) => {
@@ -71,18 +87,14 @@ export const register: Register = on => {
 
   on('tool.call', { tool: 'Bash' }, async ($, e, next) => {
     const ran = await next(e)
+    if (hasFailed(ran)) await shock($)
 
-    if (ran.deny === undefined && ran.isError === true) {
-      timer?.cancel()
-      let left = FRAMES
-      await update($, charge, () => left)
-      const mine = $.clock.every(FRAME_MS, async () => {
-        left -= 1
-        if (left <= 0) mine.cancel()
-        await update($, charge, () => Math.max(0, left))
-      })
-      timer = mine
-    }
+    return ran
+  })
+
+  on('tool.call', { tool: 'PowerShell' }, async ($, e, next) => {
+    const ran = await next(e)
+    if (hasFailed(ran)) await shock($)
 
     return ran
   })
