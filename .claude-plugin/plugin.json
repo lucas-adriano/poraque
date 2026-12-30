@@ -1,1 +1,1 @@
-{ "name": "poraque", "version": "0.1.0", "description": "Um poraquê em ASCII que solta faíscas quando um comando Bash falha", "types": "./types/index.d.ts" }
+{ "name": "poraque", "version": "0.2.0", "description": "Um poraquê em pixel art que nada, acelera com um clique e solta faíscas quando um comando Bash falha", "types": "./types/index.d.ts" }

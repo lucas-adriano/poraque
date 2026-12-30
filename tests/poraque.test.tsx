@@ -1,4 +1,5 @@
 import { expect, mock, test } from 'claude-code/testing'
+import { speedAt } from '../hooks/motion'
 
 const BAND = {
   plugin: 'poraque',
@@ -60,4 +61,42 @@ test('nada sozinho, e para quando escondido', async ($, on) => {
   const before = draws
   await clock.advance(1000)
   expect(draws).toBe(before)
+})
+
+test('o clique acelera rápido e freia em curva logarítmica', async ($, on) => {
+  const clock = mock.clock(on)
+  let moved = 0
+  let last = 0
+  on('state.set', ($, e, next) => {
+    if (e.key === 'tick') {
+      const value = (e.value as any)?.value ?? e.value
+      moved += (Number(value) - last + 16) % 16
+      last = Number(value)
+    }
+    return next(e)
+  })
+  const ui = await $.ui.mount(BAND)
+  await ui.press({ key: 'nadar' })
+  const span = async (ms: number) => {
+    const before = moved
+    for (let t = 0; t < ms; t += 60) await clock.advance(60)
+    return moved - before
+  }
+  const first = await span(600)
+  const second = await span(600)
+  await span(2400)
+  const late = await span(600)
+  expect(first > second).toBe(true)
+  expect(second > late).toBe(true)
+  await span(2000)
+  expect(await span(600)).toBe(0) // o nado normal só existe após session.start
+  await ui.unmount()
+})
+
+test('curva de velocidade', async () => {
+  expect(speedAt(0)).toBe(1)
+  expect(speedAt(250)).toBe(6)
+  expect(speedAt(10000)).toBe(1)
+  // A freada perde mais velocidade no começo do que no fim.
+  expect(speedAt(250) - speedAt(1250) > speedAt(3250) - speedAt(4250)).toBe(true)
 })

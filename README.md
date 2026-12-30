@@ -22,6 +22,7 @@ No aplicativo para desktop: clique no + ao lado da caixa de texto, depois em Plu
 
 ## Uso
 
+- Clique nele para uma arrancada: acelera rápido e freia aos poucos. Pelo teclado, `Ctrl+X` e `Tab` focam a faixa, e `Enter` aciona.
 - `/poraque` esconde ou mostra o bicho. Escondido, a animação para.
 - O desenho ocupa 5 linhas e só aparece se houver pelo menos 46 colunas livres.
 - As cores ficam melhores em terminais com suporte a cores de 24 bits.
